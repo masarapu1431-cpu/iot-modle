@@ -1,0 +1,26 @@
+name: Build and Run C++ Concert System
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install g++
+        run: sudo apt update && sudo apt install -y g++
+
+      - name: Compile the program
+        run: g++ concert.cpp -o concert -pthread
+
+      - name: Run the program
+        run: ./concert <<EOF
+1
+EOF
